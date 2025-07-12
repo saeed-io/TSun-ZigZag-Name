@@ -23,10 +23,12 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- ZigZag Name Logic ---
     const createZigZagName = (name) => {
         nameContainer.innerHTML = '';
-        name.toUpperCase().split('').forEach(letter => {
+        name.toUpperCase().split('').forEach((letter, index) => { // Added index
             if (letter.trim() === '') return;
             const item = document.createElement('div');
             item.className = 'zigzag__item';
+            // Added style for animation delay
+            item.style.animationDelay = `${index * 0.05}s`;
             item.innerHTML = `<span><b>${letter}</b></span>`;
             nameContainer.appendChild(item);
         });
