@@ -92,4 +92,29 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- Initial Page Load ---
     createZigZagName('TSun Studio');
     lucide.createIcons();
+    
+// In your script.js file...
+
+async function getBotResponse(message) {
+    try {
+        // This now calls YOUR backend server
+        const response = await fetch('/api/chat', { // Vercel redirects this to your serverless function
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ message: message })
+        });
+
+        if (!response.ok) {
+            // Handle server errors (like 500 internal server error)
+            const errorData = await response.json();
+            return `Error from server: ${errorData.error}`;
+        }
+
+        const data = await response.json();
+        return data.reply; // Get the reply from your backend
+
+    } catch (error) {
+        console.error("Error fetching bot response:", error);
+        return "Sorry, I couldn't connect to the backend server.";
+    }
 });
