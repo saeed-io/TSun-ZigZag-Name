@@ -9,8 +9,6 @@
     --border-color: rgba(255, 255, 255, 0.2);
     --shadow-color: rgba(0, 255, 153, 0.5);
     --font-main: 'Poppins', sans-serif;
-    /* ✅ KEY CHANGE: Define footer height as a variable */
-    --footer-height: 80px;
 }
 
 * {
@@ -19,19 +17,11 @@
     box-sizing: border-box;
 }
 
-html {
-    height: 100%;
-}
-
 body {
     font-family: var(--font-main);
     background-color: var(--background-color);
     color: var(--text-color);
     overflow-x: hidden;
-    min-height: 100%;
-    position: relative;
-    /* ✅ KEY CHANGE: Add padding to the bottom of the body itself */
-    padding-bottom: var(--footer-height); 
 }
 
 body::-webkit-scrollbar {
@@ -86,7 +76,7 @@ body::-webkit-scrollbar-thumb {
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    min-height: calc(100vh - var(--footer-height));
+    min-height: 100vh;
     padding: 2rem;
 }
 
@@ -102,7 +92,7 @@ body::-webkit-scrollbar-thumb {
     justify-content: center;
     flex-wrap: wrap;
     gap: 20px;
-    padding: 2rem;
+    padding-top: 5rem; /* Add some space from the top */
 }
 
 .zigzag__item {
@@ -145,9 +135,11 @@ body::-webkit-scrollbar-thumb {
 
 .input__container {
     margin-top: 2rem;
-    margin-bottom: 2rem;
+    /* ✅ KEY CHANGE: Increased bottom margin to push the element up */
+    margin-bottom: 120px; 
     display: flex;
     gap: 1rem;
+    z-index: 10; /* Ensure it stays above other elements */
 }
 
 #name-input {
@@ -185,17 +177,14 @@ body::-webkit-scrollbar-thumb {
 }
 
 .footer {
-    position: absolute; /* Changed from fixed to absolute */
+    position: fixed;
     bottom: 0;
     left: 0;
     width: 100%;
-    height: var(--footer-height); /* Set a fixed height */
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 1rem;
+    padding: 1.5rem 1rem;
     text-align: center;
-    background: linear-gradient(0deg, rgba(16, 16, 26, 0.7) 0%, rgba(16, 16, 26, 0) 100%);
+    background: linear-gradient(0deg, rgba(16, 16, 26, 0.9) 0%, rgba(16, 16, 26, 0) 100%);
+    z-index: 5;
 }
 
 .social-links {
@@ -259,7 +248,7 @@ body::-webkit-scrollbar-thumb {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 1px solid var(--border--color);
+    border-bottom: 1px solid var(--border-color);
     padding-bottom: 1rem;
     margin-bottom: 1rem;
     flex-shrink: 0;
