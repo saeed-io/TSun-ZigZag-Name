@@ -4,66 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TSun Studio - ZigZag Name</title>
-
   <link rel="icon" href="https://raw.githubusercontent.com/SaeedX302/file-storage-2/main/pictures/gif/giphy.gif" type="image/gif">
-
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-  <header class="header">
-    <div class="header__left">
-      <button id="changelog-btn" class="icon-btn">
-        <i data-lucide="history"></i>
-        <span>Changelog</span>
-      </button>
-      <button id="chatbot-toggle-btn" class="icon-btn">
-        <i data-lucide="bot"></i>
-        <span>Chat</span>
-      </button>
-    </div>
-    <div class="header__right">
-      <p class="credits">Made with 🫀 by 〆༯𝙎คAEED✘🫀</p>
-    </div>
-  </header>
-
-  <main class="container">
-    <section class="section__container">
-      <div id="zigzag-name" class="zigzag__container"></div>
-    </section>
-    <section class="input__container">
-      <input type="text" id="name-input" placeholder="Enter your name..." maxlength="12">
-      <button id="update-name-btn">ZigZag It!</button>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="social-links">
-        <a href="https://github.com/SaeedX302" target="_blank" title="GitHub"><i data-lucide="github"></i></a>
-        <a href="https://x.com/saeedx300" target="_blank" title="Twitter"><i data-lucide="twitter"></i></a>
-        <a href="https://www.instagram.com/saeedxdie" target="_blank" title="Instagram"><i data-lucide="instagram"></i></a>
-        <a href="https://t.me/saeedxdie" target="_blank" title="Telegram"><i data-lucide="send"></i></a>
-        <a href="https://www.tiktok.com/@saeedxdie" target="_blank" title="TikTok"><i data-lucide="boom-box"></i></a>
-        <a href="https://www.youtube.com/@TsunMusicOfficial" target="_blank" title="YouTube"><i data-lucide="youtube"></i></a>
-    </div>
-  </footer>
-
-  <div id="chatbot-window" class="chatbot-window hidden">
-    <div id="chatbot-header" class="chatbot-header">
-      <p>TSun-Bot</p>
-      <i data-lucide="grip-vertical"></i>
-    </div>
-    <div id="chatbot-body" class="chatbot-body">
-      <div class="message bot-message">
-        <p>Hello! How can I help you today?</p>
-      </div>
-    </div>
-    <div class="chatbot-input-area">
-      <input type="text" id="chatbot-input" placeholder="Ask something...">
-      <button id="chatbot-send-btn"><i data-lucide="send"></i></button>
-    </div>
-  </div>
-
   <div id="changelog-modal" class="modal-overlay hidden">
     <div class="modal">
       <div class="modal-header">
@@ -72,18 +16,17 @@
       </div>
       <div class="modal-body">
         <div class="changelog-entry">
+          <h3>Version 3.5 (July 12, 2025)</h3>
+          <p><strong>Author:</strong> 〆༯𝙎คAEED✘🫀</p>
+          <ul>
+            <li>🐛 **Troubleshooting:** Provided a step-by-step guide to fix the Gemini API connection error by checking Google Cloud Billing, API enablement, and the key in Vercel.</li>
+          </ul>
+        </div>
+        <div class="changelog-entry">
           <h3>Version 3.4 (July 12, 2025)</h3>
           <p><strong>Author:</strong> 〆༯𝙎คAEED✘🫀</p>
           <ul>
             <li>✨ **Feature:** Added an animated GIF favicon to the website.</li>
-          </ul>
-        </div>
-        <div class="changelog-entry">
-          <h3>Version 3.3 (July 12, 2025)</h3>
-          <p><strong>Author:</strong> 〆༯𝙎คAEED✘🫀</p>
-          <ul>
-            <li>🤖 **AI Activated:** The chatbot is now powered by the live Gemini API.</li>
-            <li>↔️ **Feature:** The ZigZag name display now correctly handles spaces.</li>
           </ul>
         </div>
       </div>
