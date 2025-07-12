@@ -1,42 +1,9 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TSun Studio - ZigZag Name</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <div id="changelog-modal" class="modal-overlay hidden">
-    <div class="modal">
-      <div class="modal-header">
-        <h2>Changelog</h2>
-        <button id="close-modal-btn" class="icon-btn"><i data-lucide="x"></i></button>
-      </div>
-      <div class="modal-body">
-        <div class="changelog-entry">
-          <h3>Version 3.3 (July 12, 2025)</h3>
-          <p><strong>Author:</strong> 〆༯𝙎คAEED✘🫀</p>
-          <ul>
-            <li>🤖 **AI Activated:** The chatbot is now powered by the live Gemini API, providing real conversational replies.</li>
-            <li>↔️ **Feature:** The ZigZag name display now correctly handles spaces, creating a visual gap.</li>
-          </ul>
-        </div>
-        <div class="changelog-entry">
-          <h3>Version 3.2 (July 12, 2025)</h3>
-          <p><strong>Author:</strong> 〆༯𝙎คAEED✘🫀</p>
-          <ul>
-            <li>🚨 **Critical Bugfix:** Reverted a broken Vercel Analytics integration, making the site fully functional again.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script src="script.js"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <script>
-    lucide.createIcons();
-  </script>
-</body>
-</html>
+{
+  "version": 2,
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/server"
+    }
+  ]
+}
