@@ -2,38 +2,60 @@ const express = require('express');
 const dotenv = require('dotenv');
 const cors = require('cors');
 
-// This line loads your .env file variables
+// Using dynamic import for node-fetch
+const fetch = (...args) => import('node-fetch').then(({default: fetch}) => fetch(...args));
+
 dotenv.config();
 
 const app = express();
 app.use(cors());
 app.use(express.json());
 
-// This is the endpoint your front-end will call
 app.post('/api/chat', async (req, res) => {
     try {
         const userMessage = req.body.message;
         const apiKey = process.env.GEMINI_API_KEY;
 
         if (!apiKey) {
-            return res.status(500).json({ error: "Server Error: API key is not configured in Vercel." });
+            return res.status(500).json({ reply: "ADMIN: The Gemini API key is not configured on the server." });
         }
 
-        // ---
-        // This is where you would normally call the real Gemini API.
-        // For now, we will send the success message you requested.
-        // ---
-        
-        const botReply = `Backend received: "${userMessage}". The API key is ready!`;
+        // --- Live Gemini API Call ---
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key=${apiKey}`;
 
-        // Send the successful reply back to the front-end
+        const requestBody = {
+            contents: [{
+                parts: [{
+                    text: userMessage
+                }]
+            }]
+        };
+
+        const apiResponse = await fetch(apiUrl, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(requestBody),
+        });
+
+        if (!apiResponse.ok) {
+            const errorText = await apiResponse.text();
+            console.error("Gemini API Error:", errorText);
+            return res.status(apiResponse.status).json({ reply: "Sorry, I'm having trouble connecting to my brain right now." });
+        }
+
+        const responseData = await apiResponse.json();
+        
+        // Extract the text from the response
+        const botReply = responseData.candidates[0].content.parts[0].text;
+
         res.json({ reply: botReply });
 
     } catch (error) {
         console.error("Error in /api/chat:", error);
-        res.status(500).json({ error: 'The server encountered an unhandled error.' });
+        res.status(500).json({ reply: 'Sorry, a server error occurred.' });
     }
 });
 
-// This makes the file work with Vercel's serverless environment
 module.exports = app;
