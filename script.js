@@ -19,10 +19,8 @@ document.addEventListener('DOMContentLoaded', () => {
             item.style.animationDelay = `${index * 0.05}s`;
 
             if (char.trim() === '') {
-                // If character is a space, add a spacer element
                 item.className = 'zigzag__space';
             } else {
-                // Otherwise, create the letter
                 item.className = 'zigzag__item';
                 item.innerHTML = `<span><b>${char}</b></span>`;
             }
@@ -57,7 +55,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (userMessage === '') return;
         appendMessage(userMessage, 'user-message');
         chatbotInput.value = '';
-        appendMessage("...", 'bot-message loading'); // Typing indicator
+        appendMessage("...", 'bot-message loading');
         const botResponse = await getBotResponse(userMessage);
         const loadingMessage = chatbotBody.querySelector('.loading');
         if (loadingMessage) loadingMessage.remove();
