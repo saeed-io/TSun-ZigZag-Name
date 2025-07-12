@@ -31,6 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             nameContainer.appendChild(item);
         });
+        // This is important: We call createIcons again in case the name is updated.
         lucide.createIcons();
     };
 
@@ -106,5 +107,10 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    // --- Initial Page Load ---
     createZigZagName('TSun Studio');
+    
+    // ✅ Main Fix: Call createIcons() after the initial name is created,
+    // ensuring all icons on the page are rendered.
+    lucide.createIcons();
 });
