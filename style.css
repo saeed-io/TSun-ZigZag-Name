@@ -13,7 +13,6 @@ body{font-family:var(--font-main);background-color:var(--background-color);color
 .section__container{display:flex;justify-content:center;align-items:center;flex-grow:1}
 .zigzag__container{display:flex;justify-content:center;flex-wrap:wrap;gap:20px}
 .zigzag__item{position:relative;width:80px;height:80px;transform:rotate(315deg);overflow:hidden;opacity:0;animation:fadeIn .5s ease-out forwards}
-/* ✅ New Style for the space */
 .zigzag__space{width:40px;height:80px;transform:rotate(315deg);opacity:0;animation:fadeIn .5s ease-out forwards}
 .zigzag__item span{position:absolute;inset:5px;background:var(--glass-background);backdrop-filter:blur(10px);border:1px solid var(--border-color);border-radius:8px;display:flex;justify-content:center;align-items:center;transition:all .3s ease-in-out}
 .zigzag__item span:hover{background:rgba(0,255,153,.1);transform:scale(1.1);box-shadow:0 0 15px var(--shadow-color)}
