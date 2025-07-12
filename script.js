@@ -12,6 +12,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const chatbotInput = document.getElementById('chatbot-input');
     const chatbotSendBtn = document.getElementById('chatbot-send-btn');
 
+    // ✅ New elements and variables for effects
+    const changeEffectBtn = document.getElementById('change-effect-btn');
+    const effects = ['default', 'pulse', 'shake', 'flip', 'glow'];
+    let currentEffectIndex = 0;
+
     const createZigZagName = (name) => {
         nameContainer.innerHTML = '';
         name.toUpperCase().split('').forEach((char, index) => {
@@ -28,6 +33,21 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         lucide.createIcons();
     };
+
+    // ✅ Event listener for the new button
+    changeEffectBtn.addEventListener('click', () => {
+        // Remove the current effect class
+        nameContainer.classList.remove(`effect-${effects[currentEffectIndex]}`);
+
+        // Move to the next effect, looping back to the start if necessary
+        currentEffectIndex = (currentEffectIndex + 1) % effects.length;
+
+        // Add the new effect class
+        const newEffectClass = `effect-${effects[currentEffectIndex]}`;
+        if (newEffectClass !== 'effect-default') {
+            nameContainer.classList.add(newEffectClass);
+        }
+    });
 
     updateBtn.addEventListener('click', () => { if (nameInput.value !== '') createZigZagName(nameInput.value); });
     nameInput.addEventListener('keyup', (e) => e.key === 'Enter' && updateBtn.click());
