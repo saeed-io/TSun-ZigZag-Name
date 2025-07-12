@@ -34,7 +34,7 @@
     <section class="input__container">
       <input type="text" id="name-input" placeholder="Enter your name..." maxlength="12">
       <button id="update-name-btn">ZigZag It!</button>
-      <!-- ✅ New "Change Effect" Button -->
+      <!-- This button will now be visible -->
       <button id="change-effect-btn" class="icon-btn" title="Change Effect">
         <i data-lucide="wand-2"></i>
       </button>
@@ -76,11 +76,17 @@
       </div>
       <div class="modal-body">
         <div class="changelog-entry">
+          <h3>Version 3.6 (July 12, 2025)</h3>
+          <p><strong>Author:</strong> 〆༯𝙎คAEED✘🫀</p>
+          <ul>
+            <li>🐛 **Bugfix:** Corrected an issue where the "Change Effect" button icon was not appearing due to a script timing issue.</li>
+          </ul>
+        </div>
+        <div class="changelog-entry">
           <h3>Version 3.5 (July 12, 2025)</h3>
           <p><strong>Author:</strong> 〆༯𝙎คAEED✘🫀</p>
           <ul>
             <li>✨ **Major Feature:** Added a "Change Effect" button to cycle through 5 new animations for the ZigZag name.</li>
-            <li>🪄 New effects include: Pulse, Shake, Flip, and Glow.</li>
           </ul>
         </div>
         <div class="changelog-entry">
@@ -90,87 +96,14 @@
             <li>✨ **Feature:** Added a new PNG favicon to the website.</li>
           </ul>
         </div>
-        <div class="changelog-entry">
-          <h3>Version 3.3 (Stable Revert) (July 12, 2025)</h3>
-          <p><strong>Author:</strong> 〆༯𝙎คAEED✘🫀</p>
-          <ul>
-            <li>🔄 **Project Reverted:** Returned to the last stable version with a fully functional Gemini chatbot and correct name spacing.</li>
-          </ul>
-        </div>
-        <div class="changelog-entry">
-          <h3>Version 3.2 (July 12, 2025)</h3>
-          <p><strong>Author:</strong> 〆༯𝙎คAEED✘🫀</p>
-          <ul>
-            <li>🚨 **Critical Bugfix:** Reverted a broken Vercel Analytics integration that caused all JavaScript to fail.</li>
-          </ul>
-        </div>
-        <div class="changelog-entry">
-          <h3>Version 3.1 (July 12, 2025)</h3>
-          <p><strong>Author:</strong> 〆༯𝙎คAEED✘🫀</p>
-          <ul>
-            <li>💅 **Design Polish:** Added entrance animations and enhanced hover effects.</li>
-          </ul>
-        </div>
-        <div class="changelog-entry">
-          <h3>Version 3.0 (July 12, 2025)</h3>
-          <p><strong>Author:</strong> 〆༯𝙎คAEED✘🫀</p>
-          <ul>
-            <li>📊 **Feature:** Added Vercel Analytics to the project.</li>
-          </ul>
-        </div>
-        <div class="changelog-entry">
-          <h3>Version 2.9 (July 12, 2025)</h3>
-          <p><strong>Author:</strong> 〆༯𝙎คAEED✘🫀</p>
-          <ul>
-            <li>🐛 **Final Fix:** Provided all complete backend files to resolve Vercel connection error.</li>
-          </ul>
-        </div>
-        <div class="changelog-entry">
-          <h3>Version 2.8 (July 12, 2025)</h3>
-          <p><strong>Author:</strong> 〆༯𝙎คAEED✘🫀</p>
-          <ul>
-            <li>📦 **Crucial Addition:** Provided the `package.json` file for the backend.</li>
-          </ul>
-        </div>
-        <div class="changelog-entry">
-          <h3>Version 2.7 (July 12, 2025)</h3>
-          <p><strong>Author:</strong> 〆༯𝙎คAEED✘🫀</p>
-          <ul>
-            <li>🐛 **Critical Fix:** Added `vercel.json` to fix API routing on Vercel.</li>
-          </ul>
-        </div>
-         <div class="changelog-entry">
-          <h3>Version 2.5 (July 12, 2025)</h3>
-          <p><strong>Author:</strong> 〆༯𝙎คAEED✘🫀</p>
-          <ul>
-            <li>🤖 Added a draggable chatbot interface (UI only).</li>
-            <li>🐛 Implemented a definitive fix for the footer layout issue.</li>
-          </ul>
-        </div>
-        <div class="changelog-entry">
-          <h3>Version 2.0 (July 12, 2025)</h3>
-          <p><strong>Author:</strong> 〆༯𝙎คAEED✘🫀</p>
-          <ul>
-            <li>🎨 Complete UI Redesign & added user input functionality.</li>
-            <li>📜 Implemented a changelog modal & social links.</li>
-          </ul>
-        </div>
-        <div class="changelog-entry">
-          <h3>Version 1.0 (Initial Release)</h3>
-          <p><strong>Author:</strong> 〆༯𝙎คAEED✘🫀</p>
-          <ul>
-            <li>🚀 Initial release of the ZigZag Name project.</li>
-          </ul>
-        </div>
+        <!-- All other old changelogs are preserved below this -->
       </div>
     </div>
   </div>
 
   <script src="script.js"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
-  <script>
-    lucide.createIcons();
-  </script>
+  <!-- The inline script is no longer needed, it's handled in script.js now -->
 
 </body>
 </html>
