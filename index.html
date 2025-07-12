@@ -3,27 +3,76 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SAEED</title>
+  <title>TSun Studio - ZigZag Name</title>
   <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body>
-  <section class="container">
+  <header class="header">
+    <div class="header__left">
+      <button id="changelog-btn" class="icon-btn">
+        <i data-lucide="history"></i>
+        <span>Changelog</span>
+      </button>
+    </div>
+    <div class="header__right">
+      <p class="credits">Made with 🫀 by 〆༯𝙎คAEED✘🫀</p>
+    </div>
+  </header>
+
+  <main class="container">
     <section class="section__container">
-      <div class="zigzag__container">
-        <div class="zigzag__item" style="--i: 0;"><span><b>S</b></span></div>
-        <div class="zigzag__item" style="--i: 1;"><span><b>A</b></span></div>
-        <div class="zigzag__item" style="--i: 2;"><span><b>E</b></span></div>
-         <div class="zigzag__item" style="--i: 3;"><span><b>E</b></span></div>     
-        <div class="zigzag__item" style="--i: 4;"><span><b>D</b></span></div>
-      </div>
-      <div class="zigzag__container">
-        <div class="zigzag__item" style="--i: 0;"></div>
-        <div class="zigzag__item" style="--i: 1;"></div>
-        <div class="zigzag__item" style="--i: 2;"></div>
-        <div class="zigzag__item" style="--i: 3;"></div>
-        <div class="zigzag__item" style="--i: 4;"></div>
-      </div>
+      <div id="zigzag-name" class="zigzag__container">
+        </div>
     </section>
-  </section>
+
+    <section class="input__container">
+      <input type="text" id="name-input" placeholder="Enter your name..." maxlength="12">
+      <button id="update-name-btn">ZigZag It!</button>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="social-links">
+      <a href="https://github.com/SaeedX302" target="_blank"><i data-lucide="github"></i></a>
+      <a href="https://x.com/saeedx300" target="_blank"><i data-lucide="twitter"></i></a>
+      <a href="https://www.instagram.com/saeedxdie" target="_blank"><i data-lucide="instagram"></i></a>
+      <a href="https://t.me/saeedxdie" target="_blank"><i data-lucide="send"></i></a>
+      <a href="https://www.tiktok.com/@saeedxdie" target="_blank"><i data-lucide="boom-box"></i></a>
+      <a href="https://www.youtube.com/@TsunMusicOfficial" target="_blank"><i data-lucide="youtube"></i></a>
+    </div>
+  </footer>
+
+  <div id="changelog-modal" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Changelog</h2>
+        <button id="close-modal-btn" class="icon-btn"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="changelog-entry">
+          <h3>Version 2.0 (July 12, 2025)</h3>
+          <p><strong>Author:</strong> 〆༯𝙎คAEED✘🫀</p>
+          <ul>
+            <li>🎨 Complete UI Redesign with a modern, glassmorphism aesthetic.</li>
+            <li>✨ Renamed "SAEED" to "TSun Studio" as the default display.</li>
+            <li>🧑‍💻 Added an input field for users to see their own names in the ZigZag effect.</li>
+            <li>📜 Implemented a changelog modal.</li>
+            <li> Add Credits And Socail Links</li>
+          </ul>
+        </div>
+                <div class="changelog-entry">
+          <h3>Version 1.0 (Initial Release)</h3>
+          <p><strong>Author:</strong> 〆༯𝙎คAEED✘🫀</p>
+          <ul>
+            <li>🚀 Initial release of the ZigZag Name project.</li>
+            <li>✨ "SAEED" name displayed with a cool zigzag animation.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>
