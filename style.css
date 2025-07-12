@@ -9,6 +9,8 @@
     --border-color: rgba(255, 255, 255, 0.2);
     --shadow-color: rgba(0, 255, 153, 0.5);
     --font-main: 'Poppins', sans-serif;
+    /* ✅ KEY CHANGE: Define footer height as a variable */
+    --footer-height: 80px;
 }
 
 * {
@@ -17,14 +19,21 @@
     box-sizing: border-box;
 }
 
+html {
+    height: 100%;
+}
+
 body {
     font-family: var(--font-main);
     background-color: var(--background-color);
     color: var(--text-color);
     overflow-x: hidden;
+    min-height: 100%;
+    position: relative;
+    /* ✅ KEY CHANGE: Add padding to the bottom of the body itself */
+    padding-bottom: var(--footer-height); 
 }
 
-/* Custom Scrollbar Styling */
 body::-webkit-scrollbar {
     width: 8px;
 }
@@ -77,9 +86,8 @@ body::-webkit-scrollbar-thumb {
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    min-height: 100vh;
+    min-height: calc(100vh - var(--footer-height));
     padding: 2rem;
-    padding-bottom: 100px; 
 }
 
 .section__container {
@@ -177,14 +185,17 @@ body::-webkit-scrollbar-thumb {
 }
 
 .footer {
-    position: fixed;
+    position: absolute; /* Changed from fixed to absolute */
     bottom: 0;
     left: 0;
     width: 100%;
-    padding: 1.5rem 1rem;
+    height: var(--footer-height); /* Set a fixed height */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
     text-align: center;
     background: linear-gradient(0deg, rgba(16, 16, 26, 0.7) 0%, rgba(16, 16, 26, 0) 100%);
-
 }
 
 .social-links {
@@ -234,7 +245,6 @@ body::-webkit-scrollbar-thumb {
     max-width: 600px;
     transform: scale(1);
     transition: transform 0.3s ease;
-    /* ✅ Added max-height and flex-direction to handle scrolling */
     max-height: 80vh;
     display: flex;
     flex-direction: column;
@@ -249,10 +259,9 @@ body::-webkit-scrollbar-thumb {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border--color);
     padding-bottom: 1rem;
     margin-bottom: 1rem;
-    /* Make sure the header doesn't scroll */
     flex-shrink: 0;
 }
 
@@ -260,13 +269,11 @@ body::-webkit-scrollbar-thumb {
     color: var(--primary-color);
 }
 
-/* ✅ KEY CHANGE: Make the modal body scrollable */
 .modal-body {
     overflow-y: auto;
-    padding-right: 1rem; /* Add space for the scrollbar */
+    padding-right: 1rem;
 }
 
-/* ✅ KEY CHANGE: Custom scrollbar for the modal body */
 .modal-body::-webkit-scrollbar {
     width: 8px;
 }
