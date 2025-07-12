@@ -14,6 +14,10 @@
         <i data-lucide="history"></i>
         <span>Changelog</span>
       </button>
+      <button id="chatbot-toggle-btn" class="icon-btn">
+        <i data-lucide="bot"></i>
+        <span>Chat</span>
+      </button>
     </div>
     <div class="header__right">
       <p class="credits">Made with 🫀 by 〆༯𝙎คAEED✘🫀</p>
@@ -42,6 +46,22 @@
     </div>
   </footer>
 
+  <div id="chatbot-window" class="chatbot-window hidden">
+    <div id="chatbot-header" class="chatbot-header">
+      <p>TSun-Bot</p>
+      <i data-lucide="grip-vertical"></i>
+    </div>
+    <div id="chatbot-body" class="chatbot-body">
+      <div class="message bot-message">
+        <p>Hello! How can I help you today?</p>
+      </div>
+    </div>
+    <div class="chatbot-input-area">
+      <input type="text" id="chatbot-input" placeholder="Ask something...">
+      <button id="chatbot-send-btn"><i data-lucide="send"></i></button>
+    </div>
+  </div>
+
   <div id="changelog-modal" class="modal-overlay hidden">
     <div class="modal">
       <div class="modal-header">
@@ -50,10 +70,18 @@
       </div>
       <div class="modal-body">
         <div class="changelog-entry">
+          <h3>Version 2.5 (July 12, 2025)</h3>
+          <p><strong>Author:</strong> 〆༯𝙎คAEED✘🫀</p>
+          <ul>
+            <li>🤖 Added a draggable chatbot interface (UI only).</li>
+            <li>🐛 Implemented a definitive fix for the footer layout issue.</li>
+          </ul>
+        </div>
+        <div class="changelog-entry">
           <h3>Version 2.4 (July 12, 2025)</h3>
           <p><strong>Author:</strong> 〆༯𝙎คAEED✘🫀</p>
           <ul>
-            <li>💅 Increased bottom margin on the input container to prevent overlap with the footer.</li>
+            <li>💅 Increased bottom margin on the input container to prevent overlap.</li>
           </ul>
         </div>
         <div class="changelog-entry">
@@ -61,27 +89,6 @@
           <p><strong>Author:</strong> 〆༯𝙎คAEED✘🫀</p>
           <ul>
             <li>🐛 Attempted a robust fix for the footer overlapping the content.</li>
-          </ul>
-        </div>
-        <div class="changelog-entry">
-          <h3>Version 2.2 (July 12, 2025)</h3>
-          <p><strong>Author:</strong> 〆༯𝙎คAEED✘🫀</p>
-          <ul>
-            <li>📜 Added a custom scrollbar to the changelog modal.</li>
-          </ul>
-        </div>
-        <div class="changelog-entry">
-          <h3>Version 2.0 (July 12, 2025)</h3>
-          <p><strong>Author:</strong> 〆༯𝙎คAEED✘🫀</p>
-          <ul>
-            <li>🎨 Complete UI Redesign & added user input functionality.</li>
-          </ul>
-        </div>
-        <div class="changelog-entry">
-          <h3>Version 1.0 (Initial Release)</h3>
-          <p><strong>Author:</strong> 〆༯𝙎คAEED✘🫀</p>
-          <ul>
-            <li>🚀 Initial release of the ZigZag Name project.</li>
           </ul>
         </div>
       </div>
