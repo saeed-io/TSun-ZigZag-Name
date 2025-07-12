@@ -1,9 +1,4 @@
-import { inject } from '@vercel/analytics';
-
 document.addEventListener('DOMContentLoaded', () => {
-    // Inject Vercel Analytics
-    inject();
-
     // --- Element Selections for ZigZag Name & Modal ---
     const nameContainer = document.getElementById('zigzag-name');
     const nameInput = document.getElementById('name-input');
@@ -23,15 +18,15 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- ZigZag Name Logic ---
     const createZigZagName = (name) => {
         nameContainer.innerHTML = '';
-        name.toUpperCase().split('').forEach((letter, index) => { // Added index
+        name.toUpperCase().split('').forEach((letter, index) => {
             if (letter.trim() === '') return;
             const item = document.createElement('div');
             item.className = 'zigzag__item';
-            // Added style for animation delay
             item.style.animationDelay = `${index * 0.05}s`;
             item.innerHTML = `<span><b>${letter}</b></span>`;
             nameContainer.appendChild(item);
         });
+        // This is important: Re-initialize Lucide icons after creating new elements
         lucide.createIcons();
     };
     updateBtn.addEventListener('click', () => { if (nameInput.value.trim() !== '') createZigZagName(nameInput.value); });
@@ -101,5 +96,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- Initial Page Load ---
     createZigZagName('TSun Studio');
+    // We already have Lucide icons in the HTML, so this re-call ensures any new ones are also rendered.
     lucide.createIcons();
 });
