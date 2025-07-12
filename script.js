@@ -1,4 +1,9 @@
+import { inject } from '@vercel/analytics';
+
 document.addEventListener('DOMContentLoaded', () => {
+    // Inject Vercel Analytics
+    inject();
+
     // --- Element Selections for ZigZag Name & Modal ---
     const nameContainer = document.getElementById('zigzag-name');
     const nameInput = document.getElementById('name-input');
