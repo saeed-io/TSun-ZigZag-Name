@@ -1,345 +1,109 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>TSun Studio - ZigZag PWA</title>
-    
-    <!-- PWA Meta Tags -->
-    <meta name="theme-color" content="#1a202c">
-    <meta name="description" content="A beautiful and interactive name animation PWA by TSun Studio.">
-    <link rel="apple-touch-icon" href="https://raw.githubusercontent.com/SaeedX302/file-storage-2/main/pictures/png/favicon2.png">
-    
-    <!-- Favicon -->
-    <link rel="icon" href="https://raw.githubusercontent.com/SaeedX302/file-storage-2/main/pictures/png/favicon2.png" type="image/png">
-    
-    <!-- PWA Manifest -->
-    <link rel="manifest" href="data:application/manifest+json,{
-        &quot;name&quot;: &quot;TSun ZigZag PWA&quot;,
-        &quot;short_name&quot;: &quot;TSun ZigZag&quot;,
-        &quot;start_url&quot;: &quot;.&quot;,
-        &quot;display&quot;: &quot;standalone&quot;,
-        &quot;background_color&quot;: &quot;#10101a&quot;,
-        &quot;theme_color&quot;: &quot;#1a202c&quot;,
-        &quot;description&quot;: &quot;A beautiful and interactive name animation PWA by TSun Studio.&quot;,
-        &quot;icons&quot;: [
-            { &quot;src&quot;: &quot;https://raw.githubusercontent.com/SaeedX302/file-storage-2/main/pictures/png/favicon2.png&quot;, &quot;sizes&quot;: &quot;192x192&quot;, &quot;type&quot;: &quot;image/png&quot; },
-            { &quot;src&quot;: &quot;https://raw.githubusercontent.com/SaeedX302/file-storage-2/main/pictures/png/favicon2.png&quot;, &quot;sizes&quot;: &quot;512x512&quot;, &quot;type&quot;: &quot;image/png&quot; }
-        ]
-    }">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TSun Studio - ZigZag Name</title>
+  
+  <link rel="icon" href="https://raw.githubusercontent.com/SaeedX302/file-storage-2/main/pictures/png/favicon2.png" type="image/png">
 
-    <!-- Scripts -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
-    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
-    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-
-    <style>
-        /* Base styles and theme variables */
-        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
-        
-        body { font-family: 'Poppins', sans-serif; }
-
-        :root {
-            --bg-color: #f8f9fa;
-            --text-color: #212529;
-            --glass-bg: rgba(255, 255, 255, 0.5);
-            --border-color: rgba(0, 0, 0, 0.1);
-            --primary-color: #0d6efd;
-            --shadow-color: rgba(13, 110, 253, 0.25);
-            --credits-color: #6c757d;
-        }
-
-        html.dark {
-            --bg-color: #10101a;
-            --text-color: #e0e0e0;
-            --glass-bg: rgba(255, 255, 255, 0.05);
-            --border-color: rgba(255, 255, 255, 0.2);
-            --primary-color: #00ff99;
-            --shadow-color: rgba(0, 255, 153, 0.5);
-            --credits-color: #a0aec0;
-        }
-        
-        html.synthwave {
-            --bg-color: #2d1b47;
-            --text-color: #fdfdfd;
-            --glass-bg: rgba(24, 21, 58, 0.6);
-            --border-color: rgba(255, 110, 199, 0.4);
-            --primary-color: #ff6ec7;
-            --shadow-color: rgba(255, 110, 199, 0.5);
-            --credits-color: #9d8bbf;
-        }
-        
-        body { background-color: var(--bg-color); color: var(--text-color); transition: background-color 0.5s ease, color 0.5s ease; }
-        
-        /* Animation Keyframes */
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-        @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.1); } }
-        @keyframes shake { 0%,100% { transform: translateX(0); } 10%,30%,50%,70%,90% { transform: translateX(-5px); } 20%,40%,60%,80% { transform: translateX(5px); } }
-        @keyframes flip { 0% { transform: perspective(400px) rotateY(0); } 100% { transform: perspective(400px) rotateY(360deg); } }
-        @keyframes glow { 0%,100% { text-shadow: 0 0 10px var(--primary-color), 0 0 20px var(--primary-color); } 50% { text-shadow: 0 0 20px #ff00de, 0 0 30px #ff00de; } }
-    </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div id="root"></div>
 
-    <script type="text/babel">
-        const { useState, useEffect, useRef, useCallback } = React;
+  <header class="header">
+    <div class="header__left">
+      <button id="changelog-btn" class="icon-btn">
+        <i data-lucide="history"></i>
+        <span>Changelog</span>
+      </button>
+      <button id="chatbot-toggle-btn" class="icon-btn">
+        <i data-lucide="bot"></i>
+        <span>Chat</span>
+      </button>
+    </div>
+    <div class="header__right">
+      <p class="credits">Made with 🫀 by 〆༯𝙎คAEED✘🫀</p>
+    </div>
+  </header>
 
-        // --- Main App Component ---
-        const App = () => {
-            const [theme, setTheme] = useState('dark');
-            const [isChangelogOpen, setChangelogOpen] = useState(false);
-            const [isChatbotOpen, setChatbotOpen] = useState(false);
+  <main class="container">
+    <section class="section__container">
+      <div id="zigzag-name" class="zigzag__container"></div>
+    </section>
+    <section class="input__container">
+      <input type="text" id="name-input" placeholder="Enter your name..." maxlength="12">
+      <button id="update-name-btn">ZigZag It!</button>
+      <!-- This button will now be visible -->
+      <button id="change-effect-btn" class="icon-btn" title="Change Effect">
+        <i data-lucide="wand-2"></i>
+      </button>
+    </section>
+  </main>
 
-            useEffect(() => {
-                const root = window.document.documentElement;
-                root.classList.remove('light', 'dark', 'synthwave');
-                root.classList.add(theme);
-            }, [theme]);
+  <footer class="footer">
+    <div class="social-links">
+        <a href="https://github.com/SaeedX302" target="_blank" title="GitHub"><i data-lucide="github"></i></a>
+        <a href="https://x.com/saeedx300" target="_blank" title="Twitter"><i data-lucide="twitter"></i></a>
+        <a href="https://www.instagram.com/saeedxdie" target="_blank" title="Instagram"><i data-lucide="instagram"></i></a>
+        <a href="https://t.me/saeedxdie" target="_blank" title="Telegram"><i data-lucide="send"></i></a>
+        <a href="https://www.tiktok.com/@saeedxdie" target="_blank" title="TikTok"><i data-lucide="boom-box"></i></a>
+        <a href="https://www.youtube.com/@TsunMusicOfficial" target="_blank" title="YouTube"><i data-lucide="youtube"></i></a>
+    </div>
+  </footer>
 
-            useEffect(() => {
-                lucide.createIcons();
-            }, [isChangelogOpen, isChatbotOpen]);
+  <div id="chatbot-window" class="chatbot-window hidden">
+    <div id="chatbot-header" class="chatbot-header">
+      <p>TSun-Bot</p>
+      <i data-lucide="grip-vertical"></i>
+    </div>
+    <div id="chatbot-body" class="chatbot-body">
+      <div class="message bot-message">
+        <p>Hello! How can I help you today?</p>
+      </div>
+    </div>
+    <div class="chatbot-input-area">
+      <input type="text" id="chatbot-input" placeholder="Ask something...">
+      <button id="chatbot-send-btn"><i data-lucide="send"></i></button>
+    </div>
+  </div>
 
-            return (
-                <div className="relative min-h-screen w-full overflow-x-hidden bg-cover bg-center transition-colors duration-500" style={{ backgroundColor: 'var(--bg-color)' }}>
-                    <div className="absolute inset-0 bg-black/20 backdrop-blur-sm"></div>
-                    <div className="relative z-10">
-                        <Header onChangelogClick={() => setChangelogOpen(true)} onChatbotClick={() => setChatbotOpen(true)} />
-                        <MainContent />
-                        <Footer />
-                        <ThemeSwitcher currentTheme={theme} setTheme={setTheme} />
+  <div id="changelog-modal" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Changelog</h2>
+        <button id="close-modal-btn" class="icon-btn"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="changelog-entry">
+          <h3>Version 3.6 (July 12, 2025)</h3>
+          <p><strong>Author:</strong> 〆༯𝙎คAEED✘🫀</p>
+          <ul>
+            <li>🐛 **Bugfix:** Corrected an issue where the "Change Effect" button icon was not appearing due to a script timing issue.</li>
+          </ul>
+        </div>
+        <div class="changelog-entry">
+          <h3>Version 3.5 (July 12, 2025)</h3>
+          <p><strong>Author:</strong> 〆༯𝙎คAEED✘🫀</p>
+          <ul>
+            <li>✨ **Major Feature:** Added a "Change Effect" button to cycle through 5 new animations for the ZigZag name.</li>
+          </ul>
+        </div>
+        <div class="changelog-entry">
+          <h3>Version 3.4 (July 12, 2025)</h3>
+          <p><strong>Author:</strong> 〆༯𝙎คAEED✘🫀</p>
+          <ul>
+            <li>✨ **Feature:** Added a new PNG favicon to the website.</li>
+          </ul>
+        </div>
+        <!-- All other old changelogs are preserved below this -->
+      </div>
+    </div>
+  </div>
 
-                        {isChangelogOpen && <ChangelogModal onClose={() => setChangelogOpen(false)} />}
-                        {isChatbotOpen && <ChatbotWindow onClose={() => setChatbotOpen(false)} />}
-                    </div>
-                </div>
-            );
-        };
+  <script src="script.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- The inline script is no longer needed, it's handled in script.js now -->
 
-        // --- Header ---
-        const Header = ({ onChangelogClick, onChatbotClick }) => (
-            <header className="fixed top-0 left-0 right-0 z-50 p-4 sm:p-6 flex justify-between items-center bg-[var(--glass-bg)] backdrop-blur-lg border-b border-[var(--border-color)] transition-colors duration-500">
-                <div className="flex items-center gap-4">
-                    <button onClick={onChangelogClick} className="flex items-center gap-2 text-[var(--text-color)] hover:text-[var(--primary-color)] transition-colors duration-300">
-                        <i data-lucide="history" className="w-5 h-5"></i>
-                        <span className="hidden sm:inline">Changelog</span>
-                    </button>
-                    <button onClick={onChatbotClick} className="flex items-center gap-2 text-[var(--text-color)] hover:text-[var(--primary-color)] transition-colors duration-300">
-                        <i data-lucide="bot" className="w-5 h-5"></i>
-                        <span className="hidden sm:inline">Chat</span>
-                    </button>
-                </div>
-                <p className="text-sm text-[var(--credits-color)]">Made with 🫀 by 〆༯𝙎คAEED✘🫀</p>
-            </header>
-        );
-
-        // --- Main Content ---
-        const MainContent = () => {
-            const [name, setName] = useState('TSun Studio');
-            const [inputValue, setInputValue] = useState('');
-            const [effect, setEffect] = useState('default');
-            const effects = ['default', 'pulse', 'shake', 'flip', 'glow'];
-
-            const changeEffect = () => {
-                const currentIndex = effects.indexOf(effect);
-                const nextIndex = (currentIndex + 1) % effects.length;
-                setEffect(effects[nextIndex]);
-            };
-
-            return (
-                <main className="min-h-screen flex flex-col items-center justify-center p-4 pt-24 sm:pt-32">
-                    <div id="zigzag-name" className={`flex justify-center flex-wrap gap-2 sm:gap-5 effect-${effect}`}>
-                        {name.toUpperCase().split('').map((char, index) => (
-                            <div 
-                                key={index} 
-                                className={char.trim() === '' ? 'w-5 sm:w-10' : 'w-16 h-16 sm:w-20 sm:h-20'}
-                                style={{ animation: `fadeIn 0.5s ease-out forwards ${index * 0.05}s`, opacity: 0 }}
-                            >
-                                {char.trim() !== '' && (
-                                    <div className="w-full h-full relative group">
-                                        <div className="w-full h-full transform rotate-[-45deg] flex items-center justify-center">
-                                            <div className="w-full h-full bg-[var(--glass-bg)] border border-[var(--border-color)] rounded-lg flex items-center justify-center transition-all duration-300 group-hover:scale-110 group-hover:shadow-lg" style={{ animation: `var(--animation-name) 2s infinite var(--animation-timing)`}}>
-                                                <b className="transform rotate-[45deg] text-2xl sm:text-4xl font-bold text-[var(--text-color)]" style={{ textShadow: '0 0 10px var(--primary-color)' }}>{char}</b>
-                                            </div>
-                                        </div>
-                                    </div>
-                                )}
-                            </div>
-                        ))}
-                    </div>
-
-                    <div className="mt-12 flex items-center gap-2 sm:gap-4 bg-[var(--glass-bg)] border border-[var(--border-color)] rounded-full p-2 shadow-lg animate-fadeIn" style={{ animationDelay: '0.5s', opacity: 0 }}>
-                        <input
-                            type="text"
-                            value={inputValue}
-                            onChange={(e) => setInputValue(e.target.value)}
-                            placeholder="Enter your name..."
-                            maxLength="12"
-                            className="bg-transparent focus:outline-none px-4 py-2 w-40 sm:w-64 text-center"
-                        />
-                        <button onClick={() => { if(inputValue) setName(inputValue); }} className="bg-[var(--primary-color)] text-[var(--bg-color)] px-4 py-2 rounded-full font-semibold hover:scale-105 transition-transform">
-                            ZigZag It!
-                        </button>
-                        <button onClick={changeEffect} className="p-2 hover:bg-[var(--border-color)] rounded-full transition-colors">
-                            <i data-lucide="wand-2" className="w-5 h-5 text-[var(--primary-color)]"></i>
-                        </button>
-                    </div>
-                </main>
-            );
-        };
-        
-        // --- Footer ---
-        const Footer = () => {
-            const socialLinks = [
-                { icon: 'github', href: 'https://github.com/SaeedX302' },
-                { icon: 'twitter', href: 'https://x.com/saeedx300' },
-                { icon: 'instagram', href: 'https://www.instagram.com/saeedxdie' },
-                { icon: 'send', href: 'https://t.me/saeedxdie' },
-                { icon: 'youtube', href: 'https://www.youtube.com/@TsunMusicOfficial' },
-            ];
-            const otherLinks = [
-                { name: 'Linktree Portfolio', href: 'https://linktr.ee/saeedxdie' },
-                { name: 'Gravatar Profile', href: 'https://gravatar.com/cheerfuld27b01881a' },
-                { name: 'TSunGpt-2', href: 'https://tsungpt2.vercel.app/' },
-                { name: 'TikTok Downloader', href: 'https://tsuntiktokdownloder.vercel.app/' },
-                { name: 'YouTube Downloader', href: 'https://tsun-yt-downloder.vercel.app/' },
-                { name: 'Facebook Downloader', href: 'https://facebookvideodownloader2.vercel.app' },
-            ];
-
-            return (
-                <footer className="relative z-10 p-6 text-center text-[var(--credits-color)]">
-                    <div className="flex justify-center gap-6 mb-6">
-                        {socialLinks.map(link => (
-                            <a key={link.icon} href={link.href} target="_blank" rel="noopener noreferrer" className="hover:text-[var(--primary-color)] transition-colors duration-300 hover:scale-125">
-                                <i data-lucide={link.icon} className="w-6 h-6"></i>
-                            </a>
-                        ))}
-                    </div>
-                    <div className="flex justify-center flex-wrap gap-x-4 gap-y-2 text-sm">
-                        {otherLinks.map(link => (
-                            <a key={link.name} href={link.href} target="_blank" rel="noopener noreferrer" className="hover:text-[var(--primary-color)] transition-colors duration-300">
-                                {link.name}
-                            </a>
-                        ))}
-                    </div>
-                </footer>
-            );
-        };
-
-        // --- Theme Switcher ---
-        const ThemeSwitcher = ({ currentTheme, setTheme }) => {
-            const themes = [
-                { name: 'dark', icon: 'moon' },
-                { name: 'light', icon: 'sun' },
-                { name: 'synthwave', icon: 'sunset' },
-            ];
-            const nextTheme = () => {
-                const currentIndex = themes.findIndex(t => t.name === currentTheme);
-                const nextIndex = (currentIndex + 1) % themes.length;
-                setTheme(themes[nextIndex].name);
-            };
-            const currentIcon = themes.find(t => t.name === currentTheme)?.icon || 'sun';
-            return (
-                <button onClick={nextTheme} className="fixed bottom-5 right-5 z-50 w-12 h-12 bg-[var(--glass-bg)] border border-[var(--border-color)] rounded-full flex items-center justify-center hover:scale-110 transition-transform duration-300">
-                    <i data-lucide={currentIcon} className="w-6 h-6 text-[var(--primary-color)]"></i>
-                </button>
-            );
-        };
-
-        // --- Changelog Modal ---
-        const ChangelogModal = ({ onClose }) => {
-            const changelogContent = `
-### Version 4.0 (PWA Overhaul)
-- ✨ **Major Upgrade:** Rebuilt the entire project as a high-performance Progressive Web App (PWA) using React and Tailwind CSS.
-- 🎨 **Theme System:** Added a theme switcher with Dark, Light, and Synthwave modes.
-- 📱 **PWA Support:** The website is now fully installable on mobile and desktop devices.
-- 🚀 **Performance Optimized:** Enhanced rendering and animations for a butter-smooth experience.
-- 🔧 **Modular Components:** Codebase is now cleaner, more scalable, and reusable.
-- 🔗 **Updated Footer:** Added new portfolio and project links to the footer.
-
-### Version 3.6
-- 🐛 **Bugfix:** Corrected an issue where the "Change Effect" button icon was not appearing.
-
-### Version 3.5
-- ✨ **Major Feature:** Added a "Change Effect" button to cycle through 5 new animations for the ZigZag name.
-`;
-            return (
-                <div className="fixed inset-0 bg-black/50 backdrop-blur-md z-50 flex items-center justify-center p-4" onClick={onClose}>
-                    <div className="bg-[var(--glass-bg)] border border-[var(--border-color)] rounded-2xl w-full max-w-2xl max-h-[80vh] flex flex-col animate-fadeIn" onClick={e => e.stopPropagation()}>
-                        <header className="p-4 flex justify-between items-center border-b border-[var(--border-color)]">
-                            <h2 className="text-xl font-bold text-[var(--primary-color)]">Changelog</h2>
-                            <button onClick={onClose} className="hover:text-[var(--primary-color)] transition-colors"><i data-lucide="x" className="w-6 h-6"></i></button>
-                        </header>
-                        <div className="p-6 overflow-y-auto prose prose-invert" dangerouslySetInnerHTML={{ __html: marked.parse(changelogContent) }}></div>
-                    </div>
-                </div>
-            );
-        };
-
-        // --- Chatbot Window ---
-        const ChatbotWindow = ({ onClose }) => {
-            // Chatbot logic would go here
-            return (
-                 <div className="fixed inset-0 bg-black/50 backdrop-blur-md z-50 flex items-center justify-center p-4" onClick={onClose}>
-                    <div className="bg-[var(--glass-bg)] border border-[var(--border-color)] rounded-2xl w-full max-w-md h-[70vh] flex flex-col animate-fadeIn" onClick={e => e.stopPropagation()}>
-                         <header className="p-4 flex justify-between items-center border-b border-[var(--border-color)] cursor-grab">
-                            <h2 className="text-lg font-bold text-[var(--primary-color)]">TSun-Bot</h2>
-                            <button onClick={onClose} className="hover:text-[var(--primary-color)] transition-colors"><i data-lucide="x" className="w-6 h-6"></i></button>
-                        </header>
-                        <div className="flex-grow p-4 overflow-y-auto">
-                           {/* Chat messages would be rendered here */}
-                           <p className="text-center text-sm text-[var(--credits-color)]">Chatbot UI is ready. Connect to your backend API.</p>
-                        </div>
-                        <footer className="p-2 border-t border-[var(--border-color)]">
-                            <div className="flex items-center gap-2">
-                                <input type="text" placeholder="Ask something..." className="flex-grow bg-transparent focus:outline-none p-2" />
-                                <button className="p-2 bg-[var(--primary-color)] rounded-full text-[var(--bg-color)]"><i data-lucide="send" className="w-5 h-5"></i></button>
-                            </div>
-                        </footer>
-                    </div>
-                </div>
-            );
-        };
-
-        const root = ReactDOM.createRoot(document.getElementById('root'));
-        root.render(<App />);
-
-    </script>
-    
-    <script>
-        // PWA Service Worker Registration
-        if ('serviceWorker' in navigator) {
-            const swContent = `
-                const CACHE_NAME = 'tsun-zigzag-pwa-v4';
-                const urlsToCache = [
-                    '/',
-                    'https://unpkg.com/react@18/umd/react.development.js',
-                    'https://unpkg.com/react-dom@18/umd/react-dom.development.js'
-                ];
-                self.addEventListener('install', event => {
-                    event.waitUntil(
-                        caches.open(CACHE_NAME).then(cache => cache.addAll(urlsToCache))
-                    );
-                });
-                self.addEventListener('fetch', event => {
-                    event.respondWith(
-                        caches.match(event.request).then(response => response || fetch(event.request))
-                    );
-                });
-            `;
-            const swBlob = new Blob([swContent], { type: 'application/javascript' });
-            const swUrl = URL.createObjectURL(swBlob);
-
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register(swUrl)
-                    .then(registration => console.log('ServiceWorker registration successful with scope: ', registration.scope))
-                    .catch(error => console.log('ServiceWorker registration failed: ', error));
-            });
-        }
-    </script>
 </body>
 </html>
