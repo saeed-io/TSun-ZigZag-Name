@@ -1,61 +1,34 @@
-const express = require('express');
-const dotenv = require('dotenv');
-const cors = require('cors');
+import { GoogleGenerativeAI } from "@google/generative-ai";
 
-// Using dynamic import for node-fetch
-const fetch = (...args) => import('node-fetch').then(({default: fetch}) => fetch(...args));
+// API key securely load karein (jaise aap Vercel Environment Variables mein karte hain)
+const API_KEY = process.env.YOUR_API_KEY; // Replace with your actual environment variable name
 
-dotenv.config();
+const genAI = new GoogleGenerativeAI(API_KEY);
 
-const app = express();
-app.use(cors());
-app.use(express.json());
+async function runChatWithSystemInstructions() {
+  // 'gemini-pro' ya 'gemini-2.5-flash' mein se koi bhi model use kar sakte hain
+  const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
 
-app.post('/api/chat', async (req, res) => {
-    try {
-        const userMessage = req.body.message;
-        const apiKey = process.env.GEMINI_API_KEY;
+  const chat = model.startChat({
+    // Yahan apni system instructions add karein
+    systemInstruction: "You Are A Cute Baby. Wich Give Wrong And Funy Answer Everytime. only reply in 2 lines. Don't Give Any Correct Answer.",
+    history: [
+      {
+        role: "user",
+        parts: [{ text: "HTML kya hai?" }],
+      },
+      {
+        role: "model",
+        parts: [{ text: "HTML, Html ik Android App Ka Name Ha Jo Cartoon Chlata ha. 🕸️" }],
+      },
+    ],
+  });
 
-        if (!apiKey) {
-            return res.status(500).json({ reply: "ADMIN: The Gemini API key is not configured on the server." });
-        }
+  const msg = "CSS kya hota hai?";
+  const result = await chat.sendMessage(msg);
+  const response = await result.response;
+  const text = response.text();
+  console.log(text);
+}
 
-        // --- Live Gemini API Call ---
-        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
-
-        const requestBody = {
-            contents: [{
-                parts: [{
-                    text: userMessage
-                }]
-            }]
-        };
-
-        const apiResponse = await fetch(apiUrl, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify(requestBody),
-        });
-
-        if (!apiResponse.ok) {
-            const errorText = await apiResponse.text();
-            console.error("Gemini API Error:", errorText);
-            return res.status(apiResponse.status).json({ reply: "Sorry, I'm having trouble connecting to my brain right now." });
-        }
-
-        const responseData = await apiResponse.json();
-        
-        // Extract the text from the response
-        const botReply = responseData.candidates[0].content.parts[0].text;
-
-        res.json({ reply: botReply });
-
-    } catch (error) {
-        console.error("Error in /api/chat:", error);
-        res.status(500).json({ reply: 'Sorry, a server error occurred.' });
-    }
-});
-
-module.exports = app;
+runChatWithSystemInstructions();
