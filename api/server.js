@@ -18,6 +18,27 @@ const systemCommand = `
 You are TSunZigZagGpt, a Naughty and hrami assistant created by '〆༯𝙎ค૯𝙀𝘿✘🫀'. Always Give Funny and wrong answer. don't give any answer correct. reply only in 2 lines but always wrong oky.
 `;
 
+// Helper function for retrying fetch requests with a delay
+const fetchWithRetry = async (url, options, retries = 3, delay = 1000) => {
+    for (let i = 0; i < retries; i++) {
+        try {
+            const response = await fetch(url, options);
+            // If the response is a 503, we want to retry.
+            if (response.status === 503 && i < retries - 1) {
+                console.log(`Attempt ${i + 1}: Received 503, retrying after ${delay}ms...`);
+                await new Promise(resolve => setTimeout(resolve, delay));
+                continue; // Go to the next iteration to retry
+            }
+            return response; // Return the response if it's not a 503 or if it's the last retry
+        } catch (error) {
+            // This catches network errors. We'll throw it on the last attempt.
+            if (i === retries - 1) throw error;
+            console.log(`Attempt ${i + 1}: Network error, retrying after ${delay}ms...`);
+            await new Promise(resolve => setTimeout(resolve, delay));
+        }
+    }
+};
+
 
 app.post('/api/chat', async (req, res) => {
     try {
@@ -28,47 +49,43 @@ app.post('/api/chat', async (req, res) => {
             return res.status(500).json({ reply: "ADMIN: The Gemini API key is not configured on the server." });
         }
 
-        // --- Live Gemini API Call ---
-        // Using a newer model that better supports system instructions
         const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`;
 
         const requestBody = {
             contents: [{
-                parts: [{
-                    text: userMessage
-                }]
+                parts: [{ text: userMessage }]
             }],
-            // Added the system instruction to the request body
             systemInstruction: {
-                parts: [{
-                    text: systemCommand
-                }]
+                parts: [{ text: systemCommand }]
             }
         };
 
-        const apiResponse = await fetch(apiUrl, {
+        const fetchOptions = {
             method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
+            headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(requestBody),
-        });
+        };
+
+        // Using the new fetchWithRetry function
+        const apiResponse = await fetchWithRetry(apiUrl, fetchOptions);
 
         if (!apiResponse.ok) {
             const errorText = await apiResponse.text();
-            console.error("Gemini API Error:", errorText);
-            return res.status(apiResponse.status).json({ reply: "Sorry, I'm having trouble connecting to my brain right now." });
+            console.error(`Gemini API Error (Status: ${apiResponse.status}):`, errorText);
+            // Provide a more specific error message for overload
+            if (apiResponse.status === 503) {
+                 return res.status(503).json({ reply: "My brain is a bit overloaded. Please try again in a moment." });
+            }
+            return res.status(apiResponse.status).json({ reply: "A Bug Goes In My Brain. Please Wait Until I Kick him." });
         }
 
         const responseData = await apiResponse.json();
         
-        // Check for empty or invalid response from the API
         if (!responseData.candidates || responseData.candidates.length === 0 || !responseData.candidates[0].content.parts[0].text) {
              console.error("Invalid response structure from Gemini API:", responseData);
              return res.status(500).json({ reply: "A Bug Goes In My Brain. Please Wait Until I Kick him." });
         }
         
-        // Extract the text from the response
         const botReply = responseData.candidates[0].content.parts[0].text;
 
         res.json({ reply: botReply });
