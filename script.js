@@ -566,6 +566,7 @@ document.addEventListener('DOMContentLoaded', () => {
       togglePanel(settingsPanel, !settingsPanel.classList.contains('hidden'));
       if (!settingsPanel.classList.contains('hidden')) {
         historyPanel.classList.add('hidden');
+        chatbotWindow.classList.add('hidden');
       }
     });
     closeSettingsBtn.addEventListener('click', () => togglePanel(settingsPanel, false));
