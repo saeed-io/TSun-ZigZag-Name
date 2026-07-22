@@ -44,6 +44,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const animSpeedInput = document.getElementById('anim-speed');
   const animSpeedSettings = document.getElementById('anim-speed-settings');
   const fontSizeInput = document.getElementById('font-size');
+  const fontSizeSettings = document.getElementById('font-size-settings');
 
   // ==================== State ====================
   const effects = ['default', 'pulse', 'shake', 'flip', 'glow', 'wave', 'bounce', 'float', 'neon', 'matrix'];
@@ -105,6 +106,10 @@ document.addEventListener('DOMContentLoaded', () => {
     effectChips.forEach(chip => {
       chip.classList.toggle('active', chip.dataset.effect === effect);
     });
+
+    if (effect !== 'default') {
+      nameContainer.offsetHeight;
+    }
   }
 
   function cycleEffect(direction) {
@@ -222,6 +227,7 @@ document.addEventListener('DOMContentLoaded', () => {
       document.body.classList.add('font-large');
     }
     if (fontSizeInput) fontSizeInput.value = settings.fontSize;
+    if (fontSizeSettings) fontSizeSettings.value = settings.fontSize;
   }
 
   function saveSettings() {
@@ -588,6 +594,12 @@ document.addEventListener('DOMContentLoaded', () => {
     if (fontSizeInput) {
       fontSizeInput.addEventListener('change', saveSettings);
     }
+    if (fontSizeSettings) {
+      fontSizeSettings.addEventListener('change', (e) => {
+        fontSizeInput.value = e.target.value;
+        saveSettings();
+      });
+    }
 
     clearHistoryBtn.addEventListener('click', clearHistory);
     resetSettingsBtn.addEventListener('click', resetSettings);
@@ -598,6 +610,9 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!chatbotWindow.classList.contains('hidden')) {
         historyPanel.classList.add('hidden');
         settingsPanel.classList.add('hidden');
+        chatbotWindow.style.left = '';
+        chatbotWindow.style.top = '';
+        chatbotWindow.style.right = '30px';
       }
     });
 
@@ -617,6 +632,7 @@ document.addEventListener('DOMContentLoaded', () => {
         y: e.clientY - chatbotWindow.offsetTop
       };
       chatbotHeader.style.cursor = 'grabbing';
+      chatbotWindow.style.right = 'auto';
     });
 
     document.addEventListener('mousemove', (e) => {
@@ -639,6 +655,7 @@ document.addEventListener('DOMContentLoaded', () => {
         x: touch.clientX - chatbotWindow.offsetLeft,
         y: touch.clientY - chatbotWindow.offsetTop
       };
+      chatbotWindow.style.right = 'auto';
     }, { passive: true });
 
     document.addEventListener('touchmove', (e) => {
