@@ -1,10 +1,11 @@
 {
-  "name": "zigzag-name-backend",
-  "version": "1.0.0",
-  "description": "Backend for the ZigZag Name project chatbot.",
+  "name": "zigzag-studio",
+  "version": "4.0.0",
+  "description": "Professional ZigZag Name Studio with AI Chat - Create stunning animated names with 10+ effects",
   "main": "api/server.js",
   "scripts": {
-    "start": "node api/server.js"
+    "start": "node api/server.js",
+    "dev": "node api/server.js"
   },
   "dependencies": {
     "@vercel/analytics": "^1.3.1",
